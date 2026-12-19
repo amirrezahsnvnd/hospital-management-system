@@ -72,3 +72,41 @@ build_exe.bat       # ساخت فایل اجرایی
 ## 📄 License
 
 MIT
+
+## 🗂 Structure | ساختار
+
+```
+run.py                      # نقطه‌ی ورود + بررسی پکیج‌ها
+requirements.txt
+hospital_full.sql           # ساخت دیتابیس، داده‌ی نمونه، View و گزارش‌ها
+build_exe.bat               # ساخت فایل اجرایی
+hospital/
+├── main.py                 # ساخت و اجرای پنجره‌ی اصلی
+├── core/                   # منطق مستقل از UI و دیتابیس
+│   ├── config.py           # مسیرها و settings.json
+│   ├── logging_utils.py    # error.log و fatal()
+│   ├── security.py         # هش و بررسی رمز (PBKDF2-SHA256)
+│   └── permissions.py      # گروه‌بندی منو و دسترسی نقش‌ها
+├── data/                   # لایه‌ی دیتابیس
+│   ├── connection.py       # اتصال SQL Server (pyodbc)
+│   └── schema_meta.py      # مقادیر ثابت، کلیدهای خارجی، نوع ستون‌ها
+├── i18n/                   # فارسی / English
+│   ├── strings.py          # متن‌های رابط
+│   └── labels.py           # نام فارسی ستون‌ها و مقادیر
+└── ui/                     # رابط کاربری
+    ├── theme.py            # رنگ‌ها و استایل
+    ├── app.py              # پنجره‌ی اصلی (ترکیب mixinها)
+    ├── patient_profile.py  # پرونده‌ی کامل بیمار
+    └── mixins/
+        ├── i18n.py         # ترجمه، قالب‌بندی، RTL/LTR
+        ├── layout.py       # سایدبار، نوار بالا، وضعیت اتصال
+        ├── auth.py         # ورود و خروج
+        ├── dashboard.py    # داشبورد
+        ├── tables.py       # نمایش جدول‌ها و CRUD
+        └── dialogs.py      # دیالوگ اتصال و راهنما
+```
+
+**Architecture:** `ui → data / i18n / core` (dependencies flow one way only).
+وابستگی‌ها یک‌طرفه است: رابط کاربری از لایه‌های دیتابیس، ترجمه و هسته استفاده می‌کند، نه برعکس.
+
+
